@@ -1,20 +1,26 @@
-\documentclass[sigconf, nonacm]{acmart}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
 \usepackage{graphicx}      % For figures
 \usepackage{booktabs}      % For professional tables
 \usepackage{multirow}      % Multi-row cells in tables
 \usepackage{array}         % Table column alignment
 \usepackage{tabularx}      % Auto-adjust table widths
 \usepackage{float}         % Force figure/table placement
-\usepackage{algorithm}     % Algorithm environment
-\usepackage{algpseudocode} % Algorithm pseudocode
 \usepackage{amsmath}       % Math equations
-\usepackage{hyperref}      % Clickable references
+\usepackage{amssymb}       % Math symbols
 \usepackage{adjustbox}     % Resize tables/figures
 \usepackage{xcolor}
-\usepackage{balance}% Color for highlighting text
-\usepackage{algorithmicx}
 \usepackage{algorithm}
 \usepackage{algpseudocode} % uses algorithmicx
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}      % Clickable references
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
 
 \algrenewcommand\algorithmicrequire{\textbf{Input:}}
 \algrenewcommand\algorithmicensure{\textbf{Output:}}
@@ -25,31 +31,14 @@
 \begin{document}
 \title{NeuRoute: Logit-Guided Neural Routing for Billion-Scale Vector Search with Sub-Hour Index Construction}
 
-%%
-%% The "author" command and its associated commands are used to define the authors and their affiliations.
-\author{Xingqiao Wang}
-\affiliation{
-  \institution{University of Arkansas at Little Rock}
+\author{
+Xingqiao Wang \quad Zi Wang \quad Xiaowei Xu\thanks{Corresponding author. Email: \texttt{xwxu@ualr.edu}}\\
+\small University of Arkansas at Little Rock\\
+\small \texttt{\{xwang1, zwang, xwxu\}@ualr.edu}
 }
-\email{xwang1@ualr.edu}
+\date{}
 
-\author{Zi Wang}
-\affiliation{
-  \institution{University of Arkansas at Little Rock}
-}
-\email{zwang@ualr.edu}
-
-\author{Xiaowei Xu}
-\affiliation{
-  \institution{University of Arkansas at Little Rock}
-}
-\email{xwxu@ualr.edu}
-\authornote{Corresponding author. Email: xwxu@ualr.edu}
-
-
-%%
-%% The abstract is a short summary of the work to be presented in the
-%% article.
+\maketitle
 
 \begin{abstract}
 Building approximate nearest neighbor (ANN) indexes at billion
@@ -62,15 +51,8 @@ quality-driven early stopping to prune low-value clusters before ex-
 act refinement.
 On billion-scale benchmarks, \emph{NeuRoute} achieves strong accuracy--throughput trade-offs with fast index construction: on BigANN-1B it reaches 90.3\% Recall@10 at 2{,}414 QPS and is 1.7$\times$ faster than OPQ+IVF-PQ (refine) at comparable accuracy, while completing end-to-end training+construction in under an hour on both BigANN-1B and Deep1B.
 These results show that logit-guided neural routing can make hashing competitive as a lightweight ANN indexing framework at billion scale.
+Source code and artifacts are available at \url{https://github.com/XingqiaoWang/NeuRoute}.
 \end{abstract}
-
-
-\maketitle
-
-\begingroup\small\noindent\raggedright
-\textbf{Preprint.} This manuscript is prepared for arXiv. Source code and artifacts are available at
-\url{https://github.com/XingqiaoWang/NeuRoute}.
-\endgroup
 
 
 \section{Introduction}
@@ -322,14 +304,14 @@ Intuitively, a larger $\delta_q[j]$ indicates a more stable bit decision (farthe
 
 \subsubsection{Distance Preservation Diagnostics}
 
-\begin{figure*}[t]
+\begin{figure}[t]
   \centering
   \includegraphics[width=0.80\textwidth]{figures/d_base_vs_encoded_2d.pdf}
   \caption{Pairwise distances in the base space versus the encoded space for paired vectors
   (squared for visualization; squaring is monotonic for nonnegative distances and does not change top-$k$ ordering).
   Left: encoded-sampled pairs. Right: base-sampled pairs.}
   \label{fig:d_base_vs_encoded_2d}
-\end{figure*}
+\end{figure}
 
 To better understand how the learned encoding reshapes geometry, we visualize the relationship between pairwise distances
 measured in the original space and in the encoded space.
@@ -705,7 +687,7 @@ We optimize the selective similarity-preservation loss $L_{\text{sim}}$, which a
 \paragraph{Selecting $\tau_{\text{emb}}$.}
 We choose the threshold $\tau_{\text{emb}}$ in a dataset-specific manner via batch subsampling. Concretely, within each mini-batch we compute the distribution of pairwise distances and set $\tau_{\text{emb}}$ so that only the closest 0.5\% pairs satisfy $S_{\text{emb}}(i,j)\le \tau_{\text{emb}}$, focusing the similarity constraint on retrieval-relevant neighborhoods. The resulting $\tau_{\text{emb}}$ values are reported in the Appendix~1.
 
-\begin{table*}[t]
+\begin{table}[t]
 \caption{NeuRoute build-time breakdown (seconds). Add/Build $=$ Index build $+$ CSR build $+$ Clustering $+$ Other/I/O, and Total $=$ Train $+$ Add/Build. Index build performs full-base encoding. CSR build constructs CSR files. Clustering is bucket-local clustering. Other/I/O is residual overhead.}
 \label{tab:NeuRoute_time_breakdown}
 \centering
@@ -725,7 +707,7 @@ Dataset & Train (s) [GPU] & Index build (s) [CPU] & CSR build (s) [CPU] & Cluste
 \bottomrule
 \end{tabular}
 }
-\end{table*}
+\end{table}
 
 
 \subsubsection{Ablations and Sensitivity}
@@ -851,12 +833,12 @@ Most notably, at 1B scale NeuRoute completes end-to-end build in 0.82\,h (BigANN
 \section{Retrieval Results}
 \label{sec:retrieval_results}
 
-\begin{figure*}[t]
+\begin{figure}[t]
   \centering
 \includegraphics[width=0.85\textwidth]   {figures/all_result_plot.pdf}
   \caption{Recall@10--QPS trade-offs on \texttt{BigANN-1B}, \texttt{Deep1B-1B}, \texttt{BigANN-100M}, \texttt{Deep1B-100M}, and \texttt{GLDv2}. Each curve shows the Pareto frontier obtained by sweeping the main accuracy knob of each baseline (e.g., \texttt{nprobe} for IVF variants, \texttt{efSearch} for HNSW, and the search-budget parameters for DiskANN and rerank/refine variants). Higher is better.}
   \label{fig:recall_qps_tradeoff}
-\end{figure*}
+\end{figure}
 
 \subsection{Baseline Accuracy--Throughput Trade-offs}
 \label{subsec:baseline_tradeoffs}
@@ -1096,7 +1078,7 @@ We also plan to harden NeuRoute for production deployment and release implementa
  
 
 
-\bibliographystyle{ACM-Reference-Format}
+\bibliographystyle{unsrtnat}
 \bibliography{references}
 
-\end{document}.
+\end{document}

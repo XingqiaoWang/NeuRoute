@@ -10,6 +10,9 @@ build/
 *.so
 a.out
 
+# LaTeX build outputs
+paper/overleaf/build*/
+
 # Data & artifacts (too large for git)
 *.npy
 *.npz

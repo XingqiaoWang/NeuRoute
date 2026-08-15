@@ -1,5 +1,7 @@
-\documentclass[sigconf, nonacm]{acmart}
+\documentclass[11pt]{article}
 
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{multirow}
@@ -7,19 +9,28 @@
 \usepackage{tabularx}
 \usepackage{float}
 \usepackage{amsmath}
-\usepackage{hyperref}
+\usepackage{amssymb}
 \usepackage{adjustbox}
 \usepackage{xcolor}
-\usepackage{balance}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
 
 \algrenewcommand\algorithmicrequire{\textbf{Input:}}
 \algrenewcommand\algorithmicensure{\textbf{Output:}}
 
 \begin{document}
 
-\title{Appendix}
+\title{Appendix for NeuRoute: Logit-Guided Neural Routing for Billion-Scale Vector Search}
+\author{Xingqiao Wang \quad Zi Wang \quad Xiaowei Xu\\
+\small University of Arkansas at Little Rock}
+\date{}
 \maketitle
 
 \section{NeuRoute model configurations}
@@ -58,12 +69,12 @@ We also report the dataset-specific $\tau_{\mathrm{emb}}$ used for top-quantile 
 Figure~\ref{fig:train_val_loss} reports the training and validation loss curves for NeuRoute across all evaluated datasets under the default training protocol (2M training subset, batch size 4096, 500 epochs).
 Across datasets, the loss decreases rapidly in early epochs and then stabilizes, indicating consistent convergence behavior under a fixed schedule; we use this fixed schedule for all experiments for simplicity and reproducibility.
 
-\begin{figure*}[t]
+\begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/train_val_loss.png}
   \caption{NeuRoute training/validation loss curves across datasets. Each panel shows the total loss over epochs with an inset zooming into the late-epoch regime to highlight convergence.}
   \label{fig:train_val_loss}
-\end{figure*}
+\end{figure}
 
 \section{Empirical evidence for logit-guided bucket routing}
 \label{app:logit_routing_evidence}
@@ -175,23 +186,23 @@ NeuRoute & GLDv2        & 2396.4 & 113.8  & 38.5  & 0.12 \\
 Figure~\ref{fig:bucket_cumulative_1b} visualizes bucket occupancy distributions under 22-bit codes.
 Across datasets, better bucket balance reduces the likelihood that a fixed probing budget is dominated by a small number of collision-heavy buckets.
 
-\begin{figure*}[t]
+\begin{figure}[t]
   \centering
   \includegraphics[width=0.98\textwidth]{figures/fig_bucket_cumulative1B.png}
   \caption{Bucket occupancy diagnostics for 22-bit codes on BigANN-1B, Deep1B-1B, and GLDv2 (LSH/ITQ/TBH/NeuRoute). Left: cumulative mass contained in the top $X\%$ buckets (sorted by occupancy). Right: top bucket mass by rank (top-1 to top-20).}
   \label{fig:bucket_cumulative_1b}
-\end{figure*}
+\end{figure}
 
 \paragraph{Margin--flip alignment under ground-truth neighbors.}
 Beyond bucket balance, margin-guided probing requires that ground-truth bit flips concentrate on low-margin (uncertain) bits.
 Figure~\ref{fig:fliprank_cdf_1b} reports the flip-rank CDF diagnostic; across Deep1B and GLDv2, flips concentrate on low-margin bits, supporting the use of query-side margins as a principled signal for prioritized probing.
 
-\begin{figure*}[t]
+\begin{figure}[t]
   \centering
   \includegraphics[width=0.98\textwidth]{figures/flip.png}
   \caption{Flip-rank CDF (query-side) for 22-bit codes on BigANN-1B, Deep1B-1B, and GLDv2 (LSH vs.\ NeuRoute). For each query, bits are ranked by query-side margin (rank 0 is the smallest margin), and the CDF accumulates the ranks of bits that flip under XOR with ground-truth neighbors.}
   \label{fig:fliprank_cdf_1b}
-\end{figure*}
+\end{figure}
 
 \subsubsection{Pure hashing retrieval summary (22-bit)}
 \label{sec:hash-baseline-summary}
@@ -231,12 +242,12 @@ Figure~\ref{fig:margin_curve} visualizes the dataset-specific calibration of the
 For each dataset, we bucket calibration samples by the current best centroid distance $d_{\min}$ (x-axis, ``dbest2'') and estimate the empirical $q95$/$q99$ margin statistics at each knot (dashed curves).
 We then apply a smoothed, monotone ``used'' curve (solid) to make gating stable across knots; the bottom panel reports the number of samples per knot, indicating where the curve is well-supported.
 
-\begin{figure*}[t]
+\begin{figure}[t]
   \centering
   \includegraphics[width=0.98\textwidth]{figures/margin_curve.png}
   \caption{Margin curve calibration for centroid-stage gating on Deep1B-1B and BigANN-1B. Top: raw (dashed) and final used (solid) $q95$/$q99$ margin knots as a function of $d_{\min}$ (``dbest2''). Bottom: number of calibration samples per knot for each dataset.}
   \label{fig:margin_curve}
-\end{figure*}
+\end{figure}
 
 \subsection{Heap-quality-driven early stopping in the centroid stage}
 \label{app:alpha_early_stop}
@@ -293,7 +304,7 @@ minimum bins $B_{\min}$; minimum no-gain batches $T_{\min}$; batch cap $B_{\text
 This section reports NeuRoute's query-time work decomposition at operating points with Recall@10 closest to 0.90 (Table~\ref{tab:neuroute_retrieval_breakdown_90}), including bucket-enumeration time, refinement time, and the resulting candidate volume per query.
 Together with the end-to-end build-time comparison in Fig.~\ref{fig:buildtime}, these results highlight NeuRoute's intended design point: budget-controlled retrieval with a lightweight time-to-index pipeline under a single-node setup.
 
-\begin{table*}[t]
+\begin{table}[t]
 \centering
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.05}
@@ -314,14 +325,14 @@ Dataset & \texttt{enum\_ms} & \texttt{refine\_ms} & \texttt{routing\_ms} & \text
 \end{tabular}
 \end{adjustbox}
 \vspace{-2mm}
-\end{table*}
+\end{table}
 
-\begin{figure*}[t]
+\begin{figure}[t]
   \centering
   \includegraphics[width=0.80\textwidth]{figures/buildtime_vertical.pdf}
   \caption{End-to-end index build time (hours, log-scale) for IVF--PQ, IVF--Flat, DiskANN, HNSW, OPQ + IVF--PQ, and NeuRoute.}
   \label{fig:buildtime}
-\end{figure*}
+\end{figure}
 
 \section{Bucket-local clustering workload and scaling}
 \label{app:clustering_workload_policy_scaling}
@@ -375,12 +386,12 @@ Speedup and parallel efficiency are computed relative to the 8-thread run.
 \paragraph{Note.}
 Sub-CSR construction after clustering is small ($\sim$5.5--6.4\,s) relative to the clustering stage and does not affect the scaling trends.
 
-\begin{figure*}[t]
+\begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/cragra.png}
   \caption{CAGRA GPU-only scaling reference at 50M--80M on BigANN and Deep1B. Points are labeled by dataset size (50M/60M/70M/80M).}
   \label{fig:cagra_scaling_50_80m}
-\end{figure*}
+\end{figure}
 
 \section{GPU-only reference (CAGRA)}
 \label{app:cagra_reference}
