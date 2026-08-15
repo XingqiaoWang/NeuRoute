@@ -35,3 +35,6 @@ Thumbs.db
 
 # Local configs with machine-specific paths
 cfg.json
+
+# Manuscript sources and PDFs are maintained outside this repository
+/paper/

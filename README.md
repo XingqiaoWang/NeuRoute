@@ -1,7 +1,6 @@
 # NeuRoute: Logit-Guided Neural Routing for Billion-Scale Vector Search with Sub-Hour Index Construction
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Paper](https://img.shields.io/badge/Paper-PDF-red.svg)](paper/NeuRoute_arXiv.pdf)
 
 Official implementation and artifact release for **NeuRoute**, a learned hashing index that turns short binary codes into an effective routing primitive for billion-scale approximate nearest neighbor (ANN) search.
 
@@ -9,7 +8,7 @@ Official implementation and artifact release for **NeuRoute**, a learned hashing
 > Xingqiao Wang, Zi Wang, Xiaowei Xu  
 > University of Arkansas at Little Rock
 
-[Paper](paper/NeuRoute_arXiv.pdf) | [Appendix](paper/Appendix.pdf) | [Overleaf source](paper/overleaf/) | [Results](results/)
+[Results](results/)
 
 ![Recall-QPS trade-off](results/figures/recall_qps.png)
 
@@ -24,24 +23,19 @@ Official implementation and artifact release for **NeuRoute**, a learned hashing
 
 ## What Is Included
 
-This release contains the pieces needed to inspect, reproduce, and extend the paper artifacts:
+This release contains the experimental code, system components, and measured results needed to inspect, reproduce, and extend NeuRoute:
 
 - `src/`: Python training, model selection, encoding, CSR index construction, calibration, and dataset-specific entry points.
 - `cpp/`: C++ bucket-local clustering and query-time retrieval pipeline with TorchScript, OpenMP, and vectorized distance kernels.
 - `results/`: measured Recall@10-QPS sweeps for NeuRoute and baselines, build-time CSVs, and publication figures.
-- `paper/`: arXiv/preprint PDF, appendix PDF, and the Overleaf source bundle used for the manuscript.
 - `scripts/`: lightweight plotting helpers for release figures.
 
-> Naming note: `AutoHash` and `SPHash` are historical internal names that remain in some source paths, configs, and paper-source filenames. The paper-facing system name is **NeuRoute**.
+> Naming note: `AutoHash` and `SPHash` are historical internal names that remain in some source paths and configs. The public system name is **NeuRoute**.
 
 ## Repository Structure
 
 ```text
 NeuRoute/
-|-- paper/
-|   |-- NeuRoute_arXiv.pdf
-|   |-- Appendix.pdf
-|   `-- overleaf/                         # LaTeX source and paper figures
 |-- src/                                  # Python training and index construction
 |   |-- SPHash_base.py                    # Core framework: training, model selection, CSR build
 |   |-- indexing_model_base.py            # Base encoder architecture
